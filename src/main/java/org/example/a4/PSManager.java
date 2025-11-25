@@ -9,7 +9,7 @@ public class PSManager {
     public static final String MODEL_CHANGED = "MODEL_CHANGED";
     public static final String SELECTION_CHANGED = "SELECTION_CHANGED";
 
-    private Map<String, List<Runnable>> subscribers;
+    private final Map<String, List<Runnable>> subscribers;
 
     public PSManager() {
         subscribers = new HashMap<>();
