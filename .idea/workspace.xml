@@ -4,13 +4,23 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="afd429b8-8520-4be8-b0bf-3cd4c90df3be" name="Changes" comment="Init">
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/a4/StarEditor.java" afterDir="false" />
+    <list default="true" id="afd429b8-8520-4be8-b0bf-3cd4c90df3be" name="Changes" comment="Implemented the Star controller class.">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/a4/StarEditor.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/a4/StarEditor.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/a4/StarModel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/a4/StarModel.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/a4/StarView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/a4/StarView.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Class" />
+      </list>
+    </option>
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -35,6 +45,7 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
+    "Application.StarEditor.executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
@@ -51,6 +62,26 @@
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
+  <component name="RunManager">
+    <configuration name="StarEditor" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="org.example.a4.StarEditor" />
+      <module name="A4" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="org.example.a4.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Application.StarEditor" />
+      </list>
+    </recent_temporary>
+  </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -66,7 +97,7 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1764102008471</updated>
-      <workItem from="1764102010492" duration="727000" />
+      <workItem from="1764102010492" duration="10206000" />
     </task>
     <task id="LOCAL-00001" summary="Init">
       <option name="closed" value="true" />
@@ -76,7 +107,87 @@
       <option name="project" value="LOCAL" />
       <updated>1764102545954</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="Checked out to new a4_sol branch.">
+      <option name="closed" value="true" />
+      <created>1764102764938</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1764102764938</updated>
+    </task>
+    <task id="LOCAL-00003" summary="Checked out to new a4_sol branch.">
+      <option name="closed" value="true" />
+      <created>1764102874441</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1764102874441</updated>
+    </task>
+    <task id="LOCAL-00004" summary="Deleted default files">
+      <option name="closed" value="true" />
+      <created>1764102930502</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1764102930502</updated>
+    </task>
+    <task id="LOCAL-00005" summary="Added relevant files.">
+      <option name="closed" value="true" />
+      <created>1764104233085</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1764104233085</updated>
+    </task>
+    <task id="LOCAL-00006" summary="Implemented the publish-subscribe class.">
+      <option name="closed" value="true" />
+      <created>1764105327814</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1764105327814</updated>
+    </task>
+    <task id="LOCAL-00007" summary="Implemented the InteractionModel.java">
+      <option name="closed" value="true" />
+      <created>1764110500159</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1764110500159</updated>
+    </task>
+    <task id="LOCAL-00008" summary="Main class implemented">
+      <option name="closed" value="true" />
+      <created>1764110538435</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1764110538435</updated>
+    </task>
+    <task id="LOCAL-00009" summary="Made subscribers attribute final.">
+      <option name="closed" value="true" />
+      <created>1764110685864</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1764110685864</updated>
+    </task>
+    <task id="LOCAL-00010" summary="Finalized star.java">
+      <option name="closed" value="true" />
+      <created>1764111075173</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1764111075173</updated>
+    </task>
+    <task id="LOCAL-00011" summary="Implemented the Star controller class.">
+      <option name="closed" value="true" />
+      <created>1764115564396</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1764115564396</updated>
+    </task>
+    <option name="localTasksCounter" value="12" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -84,6 +195,15 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Init" />
-    <option name="LAST_COMMIT_MESSAGE" value="Init" />
+    <MESSAGE value="Checked out to new a4_sol branch." />
+    <MESSAGE value="Deleted default files" />
+    <MESSAGE value="Added relevant files." />
+    <MESSAGE value="Implemented the publish-subscribe class." />
+    <MESSAGE value="Implemented the InteractionModel.java" />
+    <MESSAGE value="Main class implemented" />
+    <MESSAGE value="Made subscribers attribute final." />
+    <MESSAGE value="Finalized star.java" />
+    <MESSAGE value="Implemented the Star controller class." />
+    <option name="LAST_COMMIT_MESSAGE" value="Implemented the Star controller class." />
   </component>
 </project>
