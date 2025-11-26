@@ -4,11 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="afd429b8-8520-4be8-b0bf-3cd4c90df3be" name="Changes" comment="Implemented the Star controller class.">
+    <list default="true" id="afd429b8-8520-4be8-b0bf-3cd4c90df3be" name="Changes" comment="Completed Part 1">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/a4/StarEditor.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/a4/StarEditor.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/a4/StarModel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/a4/StarModel.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/a4/StarView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/a4/StarView.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -97,7 +94,7 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1764102008471</updated>
-      <workItem from="1764102010492" duration="10206000" />
+      <workItem from="1764102010492" duration="12202000" />
     </task>
     <task id="LOCAL-00001" summary="Init">
       <option name="closed" value="true" />
@@ -187,7 +184,31 @@
       <option name="project" value="LOCAL" />
       <updated>1764115564396</updated>
     </task>
-    <option name="localTasksCounter" value="12" />
+    <task id="LOCAL-00012" summary="Implemented the main editor class.">
+      <option name="closed" value="true" />
+      <created>1764116752037</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1764116752037</updated>
+    </task>
+    <task id="LOCAL-00013" summary="Created a StarModel class.">
+      <option name="closed" value="true" />
+      <created>1764116776989</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1764116776989</updated>
+    </task>
+    <task id="LOCAL-00014" summary="Completed Part 1">
+      <option name="closed" value="true" />
+      <created>1764116883226</created>
+      <option name="number" value="00014" />
+      <option name="presentableId" value="LOCAL-00014" />
+      <option name="project" value="LOCAL" />
+      <updated>1764116883226</updated>
+    </task>
+    <option name="localTasksCounter" value="15" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -204,6 +225,9 @@
     <MESSAGE value="Made subscribers attribute final." />
     <MESSAGE value="Finalized star.java" />
     <MESSAGE value="Implemented the Star controller class." />
-    <option name="LAST_COMMIT_MESSAGE" value="Implemented the Star controller class." />
+    <MESSAGE value="Implemented the main editor class." />
+    <MESSAGE value="Created a StarModel class." />
+    <MESSAGE value="Completed Part 1" />
+    <option name="LAST_COMMIT_MESSAGE" value="Completed Part 1" />
   </component>
 </project>
