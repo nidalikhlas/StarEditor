@@ -9,8 +9,13 @@ public interface Groupable {
     // transformations
     void move(double dx, double dy);
     void rotate(double dAngle);
-    void setScale(double scale);
-    double getScale();
+
+    // Splitting scale into ScaleX and ScaleY for independent scaling
+    void setScaleX(double scaleX);
+    void setScaleY(double scaleY);
+    double getScaleX();
+    double getScaleY();
+
     double getRotation();
     double getX();
     double getY();
