@@ -4,9 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="afd429b8-8520-4be8-b0bf-3cd4c90df3be" name="Changes" comment="Completed Part 1">
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/a4/Groupable.java" afterDir="false" />
+    <list default="true" id="afd429b8-8520-4be8-b0bf-3cd4c90df3be" name="Changes" comment="Added methods to add and remove from selection.">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/a4/StarModel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/a4/StarModel.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -16,6 +16,7 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
+        <option value="Interface" />
         <option value="Class" />
       </list>
     </option>
@@ -97,7 +98,7 @@
       <option name="presentableId" value="Default" />
       <updated>1764102008471</updated>
       <workItem from="1764102010492" duration="14803000" />
-      <workItem from="1764796146336" duration="2247000" />
+      <workItem from="1764796146336" duration="2545000" />
     </task>
     <task id="LOCAL-00001" summary="Init">
       <option name="closed" value="true" />
@@ -219,7 +220,23 @@
       <option name="project" value="LOCAL" />
       <updated>1764120049413</updated>
     </task>
-    <option name="localTasksCounter" value="16" />
+    <task id="LOCAL-00016" summary="Added classes Groupable and StarGroup">
+      <option name="closed" value="true" />
+      <created>1764801493406</created>
+      <option name="number" value="00016" />
+      <option name="presentableId" value="LOCAL-00016" />
+      <option name="project" value="LOCAL" />
+      <updated>1764801493406</updated>
+    </task>
+    <task id="LOCAL-00017" summary="Added methods to add and remove from selection.">
+      <option name="closed" value="true" />
+      <created>1764801566289</created>
+      <option name="number" value="00017" />
+      <option name="presentableId" value="LOCAL-00017" />
+      <option name="project" value="LOCAL" />
+      <updated>1764801566289</updated>
+    </task>
+    <option name="localTasksCounter" value="18" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -239,6 +256,8 @@
     <MESSAGE value="Implemented the main editor class." />
     <MESSAGE value="Created a StarModel class." />
     <MESSAGE value="Completed Part 1" />
-    <option name="LAST_COMMIT_MESSAGE" value="Completed Part 1" />
+    <MESSAGE value="Added classes Groupable and StarGroup" />
+    <MESSAGE value="Added methods to add and remove from selection." />
+    <option name="LAST_COMMIT_MESSAGE" value="Added methods to add and remove from selection." />
   </component>
 </project>

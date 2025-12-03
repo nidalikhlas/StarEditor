@@ -4,27 +4,31 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class StarModel {
-    private ArrayList<Star> stars;
+    private ArrayList<Groupable> items;
     private PSManager psManager;
 
     public StarModel(PSManager psManager) {
         this.psManager = psManager;
-        this.stars = new ArrayList<>();
+        this.items = new ArrayList<>();
     }
 
-    public void addStar(Star s) {
-        stars.add(s);
+    public void addItem(Groupable item) {
+        items.add(item);
         notifyChange();
     }
 
-    public void removeStar(Star s) {
-        stars.remove(s);
+    public void removeItem(Groupable item) {
+        items.remove(item);
         notifyChange();
     }
 
-    public List<Star> getStars() {
-        return stars;
+    public List<Groupable> getItems() {
+        return items;
     }
+
+    // Legacy support if needed, but better to use getItems
+    public void addStar(Star s) { addItem(s); }
+    public void removeStar(Star s) { removeItem(s); }
 
     public void notifyChange() {
         psManager.notify(PSManager.MODEL_CHANGED);
