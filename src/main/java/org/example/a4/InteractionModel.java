@@ -5,17 +5,31 @@ import java.util.Set;
 
 public class InteractionModel {
     private PSManager psManager;
-    private Set<Star> selection;
+    private Set<Groupable> selection;
 
     public InteractionModel(PSManager psManager) {
         this.psManager = psManager;
         this.selection = new HashSet<>();
     }
 
-    public void setSelected(Star s) {
+    public void addToSelection(Groupable item) {
+        if (item != null) {
+            selection.add(item);
+            psManager.notify(PSManager.SELECTION_CHANGED);
+        }
+    }
+
+    public void removeFromSelection(Groupable item) {
+        if (item != null) {
+            selection.remove(item);
+            psManager.notify(PSManager.SELECTION_CHANGED);
+        }
+    }
+
+    public void setSelected(Groupable item) {
         selection.clear();
-        if (s != null) {
-            selection.add(s);
+        if (item != null) {
+            selection.add(item);
         }
         psManager.notify(PSManager.SELECTION_CHANGED);
     }
@@ -25,11 +39,11 @@ public class InteractionModel {
         psManager.notify(PSManager.SELECTION_CHANGED);
     }
 
-    public boolean isSelected(Star s) {
-        return selection.contains(s);
+    public boolean isSelected(Groupable item) {
+        return selection.contains(item);
     }
 
-    public Set<Star> getSelection() {
+    public Set<Groupable> getSelection() {
         return selection;
     }
 }
