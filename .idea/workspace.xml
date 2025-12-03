@@ -4,9 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="afd429b8-8520-4be8-b0bf-3cd4c90df3be" name="Changes" comment="Added methods to add and remove from selection.">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/a4/StarModel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/a4/StarModel.java" afterDir="false" />
+    <list default="true" id="afd429b8-8520-4be8-b0bf-3cd4c90df3be" name="Changes" comment="Updated to store groupable items">
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/a4/Groupable.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/a4/Groupable.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -98,7 +97,7 @@
       <option name="presentableId" value="Default" />
       <updated>1764102008471</updated>
       <workItem from="1764102010492" duration="14803000" />
-      <workItem from="1764796146336" duration="2545000" />
+      <workItem from="1764796146336" duration="2728000" />
     </task>
     <task id="LOCAL-00001" summary="Init">
       <option name="closed" value="true" />
@@ -236,7 +235,15 @@
       <option name="project" value="LOCAL" />
       <updated>1764801566289</updated>
     </task>
-    <option name="localTasksCounter" value="18" />
+    <task id="LOCAL-00018" summary="Updated to store groupable items">
+      <option name="closed" value="true" />
+      <created>1764801713776</created>
+      <option name="number" value="00018" />
+      <option name="presentableId" value="LOCAL-00018" />
+      <option name="project" value="LOCAL" />
+      <updated>1764801713776</updated>
+    </task>
+    <option name="localTasksCounter" value="19" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -258,6 +265,7 @@
     <MESSAGE value="Completed Part 1" />
     <MESSAGE value="Added classes Groupable and StarGroup" />
     <MESSAGE value="Added methods to add and remove from selection." />
-    <option name="LAST_COMMIT_MESSAGE" value="Added methods to add and remove from selection." />
+    <MESSAGE value="Updated to store groupable items" />
+    <option name="LAST_COMMIT_MESSAGE" value="Updated to store groupable items" />
   </component>
 </project>
