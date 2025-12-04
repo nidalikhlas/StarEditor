@@ -4,8 +4,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="afd429b8-8520-4be8-b0bf-3cd4c90df3be" name="Changes" comment="Updated to store groupable items">
+    <list default="true" id="afd429b8-8520-4be8-b0bf-3cd4c90df3be" name="Changes" comment="Added functionality for free-form scaling">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/org/example/a4/Groupable.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/a4/Groupable.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/a4/StarController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/a4/StarController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/a4/StarGroup.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/a4/StarGroup.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/a4/StarView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/a4/StarView.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -97,7 +101,7 @@
       <option name="presentableId" value="Default" />
       <updated>1764102008471</updated>
       <workItem from="1764102010492" duration="14803000" />
-      <workItem from="1764796146336" duration="2728000" />
+      <workItem from="1764796146336" duration="6985000" />
     </task>
     <task id="LOCAL-00001" summary="Init">
       <option name="closed" value="true" />
@@ -243,7 +247,55 @@
       <option name="project" value="LOCAL" />
       <updated>1764801713776</updated>
     </task>
-    <option name="localTasksCounter" value="19" />
+    <task id="LOCAL-00019" summary="Implemented the Groupable interface.">
+      <option name="closed" value="true" />
+      <created>1764801907374</created>
+      <option name="number" value="00019" />
+      <option name="presentableId" value="LOCAL-00019" />
+      <option name="project" value="LOCAL" />
+      <updated>1764801907374</updated>
+    </task>
+    <task id="LOCAL-00020" summary="Splitting scale into ScaleX and ScaleY for free-form scaling">
+      <option name="closed" value="true" />
+      <created>1764804622090</created>
+      <option name="number" value="00020" />
+      <option name="presentableId" value="LOCAL-00020" />
+      <option name="project" value="LOCAL" />
+      <updated>1764804622090</updated>
+    </task>
+    <task id="LOCAL-00021" summary="Added functionality for free-form scaling">
+      <option name="closed" value="true" />
+      <created>1764807622075</created>
+      <option name="number" value="00021" />
+      <option name="presentableId" value="LOCAL-00021" />
+      <option name="project" value="LOCAL" />
+      <updated>1764807622075</updated>
+    </task>
+    <task id="LOCAL-00022" summary="Added Group (G) and Ungroup (U) keyboard commands">
+      <option name="closed" value="true" />
+      <created>1764808526281</created>
+      <option name="number" value="00022" />
+      <option name="presentableId" value="LOCAL-00022" />
+      <option name="project" value="LOCAL" />
+      <updated>1764808526281</updated>
+    </task>
+    <task id="LOCAL-00023" summary="Implemented Group bounding box rendering using free-form resizing.">
+      <option name="closed" value="true" />
+      <created>1764808678241</created>
+      <option name="number" value="00023" />
+      <option name="presentableId" value="LOCAL-00023" />
+      <option name="project" value="LOCAL" />
+      <updated>1764808678241</updated>
+    </task>
+    <task id="LOCAL-00024" summary="Implemented hit-testing to detect clicks on groups via their children.">
+      <option name="closed" value="true" />
+      <created>1764808747131</created>
+      <option name="number" value="00024" />
+      <option name="presentableId" value="LOCAL-00024" />
+      <option name="project" value="LOCAL" />
+      <updated>1764808747131</updated>
+    </task>
+    <option name="localTasksCounter" value="25" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -266,6 +318,12 @@
     <MESSAGE value="Added classes Groupable and StarGroup" />
     <MESSAGE value="Added methods to add and remove from selection." />
     <MESSAGE value="Updated to store groupable items" />
-    <option name="LAST_COMMIT_MESSAGE" value="Updated to store groupable items" />
+    <MESSAGE value="Implemented the Groupable interface." />
+    <MESSAGE value="Splitting scale into ScaleX and ScaleY for free-form scaling" />
+    <MESSAGE value="Added functionality for free-form scaling" />
+    <MESSAGE value="Added Group (G) and Ungroup (U) keyboard commands" />
+    <MESSAGE value="Implemented Group bounding box rendering using free-form resizing." />
+    <MESSAGE value="Implemented hit-testing to detect clicks on groups via their children." />
+    <option name="LAST_COMMIT_MESSAGE" value="Implemented hit-testing to detect clicks on groups via their children." />
   </component>
 </project>
