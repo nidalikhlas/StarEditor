@@ -2,15 +2,19 @@ package org.example.a4;
 
 import javafx.scene.canvas.GraphicsContext;
 
+/**
+ * Common interface for all objects in the editor (Individual Stars and Groups).
+ * Allows the Composite pattern to treat single items and groups uniformly.
+ */
 public interface Groupable {
     void draw(GraphicsContext gc, boolean selected);
     boolean contains(double x, double y);
 
-    // Transformations
+    // Basic Transformations
     void move(double dx, double dy);
     void rotate(double dAngle);
 
-    // Splitting scale into ScaleX and ScaleY for independent scaling
+    // Independent Scaling (Freeform resize)
     void setScaleX(double scaleX);
     void setScaleY(double scaleY);
     double getScaleX();
@@ -22,7 +26,7 @@ public interface Groupable {
     void setX(double x);
     void setY(double y);
 
-    // Bounding Box (unrotated/local) logic for Grouping and Handles
-    // Returns {minX, minY, maxX, maxY} in local coordinates (or relative to parent)
+    // Returns the bounding box {minX, minY, maxX, maxY} relative to the parent's coordinate space.
+    // Used for calculating group sizes and handle positions.
     double[] getBounds();
 }

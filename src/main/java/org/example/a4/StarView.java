@@ -6,6 +6,9 @@ import javafx.scene.paint.Color;
 import javafx.scene.transform.Affine;
 import javafx.geometry.Point2D;
 
+/**
+ * Draws the entire scene (Stars, Groups, Handles) every time the model changes.
+ */
 public class StarView extends Canvas {
     private StarModel model;
     private InteractionModel iModel;
@@ -15,11 +18,13 @@ public class StarView extends Canvas {
         super(1500, 900);
         this.model = model;
         this.iModel = iModel;
+        // Allows canvas to receive keyboard events
         this.setFocusTraversable(true);
     }
 
     public void setController(StarController controller) {
         this.controller = controller;
+        // Hook up mouse and key events
         this.setOnMousePressed(e -> {
             this.requestFocus();
             controller.handlePressed(e);
@@ -34,6 +39,9 @@ public class StarView extends Canvas {
         manager.subscribe(PSManager.SELECTION_CHANGED, this::draw);
     }
 
+    /**
+     * Main rendering loop. Clears screen and redraws all items.
+     */
     public void draw() {
         GraphicsContext gc = getGraphicsContext2D();
 
@@ -50,6 +58,10 @@ public class StarView extends Canvas {
         }
     }
 
+    /**
+     * Draws the Resize (Bottom-Right) and Rotate (Top) handles for selected items.
+     * Uses dashed red lines to visually connect handles to the item.
+     */
     private void drawHandles(GraphicsContext gc, Groupable item) {
         Affine t = new Affine();
         t.appendTranslation(item.getX(), item.getY());
@@ -69,17 +81,15 @@ public class StarView extends Canvas {
         double maxX = b[2];
         double maxY = b[3];
 
-        // FIX: Restore "Tangential Lines" connecting handle to shape
-        // For a Star, the oval touches at (0, r) and (r, 0)
-        // For a Group, this connects the handle to the edge midpoints
+        // Calculate handle positions
         double midX = (minX + maxX) / 2.0;
         double midY = (minY + maxY) / 2.0;
 
-        Point2D pBottomCenter = t.transform(midX, maxY); // Bottom-Center of bounds
-        Point2D pRightCenter  = t.transform(maxX, midY); // Right-Center of bounds
-        Point2D pCorner       = t.transform(maxX, maxY); // The Handle position
+        Point2D pBottomCenter = t.transform(midX, maxY);
+        Point2D pRightCenter  = t.transform(maxX, midY);
+        Point2D pCorner       = t.transform(maxX, maxY); // Resize Handle
 
-        // Visuals for the connector lines
+        // Draw Tangential Connector Lines
         gc.save();
         gc.setStroke(Color.RED);
         gc.setLineWidth(2);
@@ -99,13 +109,9 @@ public class StarView extends Canvas {
 
         gc.restore();
 
-        // Draw Handle Circles (Overlay)
+        // Draw Handle Dots
         gc.setFill(Color.CHOCOLATE);
-
-        // Resize Handle
         gc.fillOval(pCorner.getX() - 5, pCorner.getY() - 5, 10, 10);
-
-        // Rotate Handle
         gc.fillOval(rotatePos.getX() - 5, rotatePos.getY() - 5, 10, 10);
     }
 }

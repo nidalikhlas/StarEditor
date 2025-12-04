@@ -4,7 +4,16 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="afd429b8-8520-4be8-b0bf-3cd4c90df3be" name="Changes" comment="adapted the StarController class to incorporate the use of Command classes objects to support undo/redo functionality." />
+    <list default="true" id="afd429b8-8520-4be8-b0bf-3cd4c90df3be" name="Changes" comment="Completed Part 3">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/a4/Groupable.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/a4/Groupable.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/a4/InteractionModel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/a4/InteractionModel.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/a4/Star.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/a4/Star.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/a4/StarController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/a4/StarController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/a4/StarGroup.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/a4/StarGroup.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/a4/StarModel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/a4/StarModel.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/a4/StarView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/a4/StarView.java" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -95,7 +104,7 @@
       <option name="presentableId" value="Default" />
       <updated>1764102008471</updated>
       <workItem from="1764102010492" duration="14803000" />
-      <workItem from="1764796146336" duration="14843000" />
+      <workItem from="1764796146336" duration="15932000" />
     </task>
     <task id="LOCAL-00001" summary="Init">
       <option name="closed" value="true" />
@@ -417,14 +426,21 @@
       <option name="project" value="LOCAL" />
       <updated>1764883812675</updated>
     </task>
-    <option name="localTasksCounter" value="41" />
+    <task id="LOCAL-00041" summary="Completed Part 3">
+      <option name="closed" value="true" />
+      <created>1764883864086</created>
+      <option name="number" value="00041" />
+      <option name="presentableId" value="LOCAL-00041" />
+      <option name="project" value="LOCAL" />
+      <updated>1764883864086</updated>
+    </task>
+    <option name="localTasksCounter" value="42" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Added classes Groupable and StarGroup" />
     <MESSAGE value="Added methods to add and remove from selection." />
     <MESSAGE value="Updated to store groupable items" />
     <MESSAGE value="Implemented the Groupable interface." />
@@ -449,6 +465,7 @@
     <MESSAGE value="Implemented the UngroupCommand.java." />
     <MESSAGE value="Added the undo/redo/addCommand methods to implement undo/redo functionality" />
     <MESSAGE value="adapted the StarController class to incorporate the use of Command classes objects to support undo/redo functionality." />
-    <option name="LAST_COMMIT_MESSAGE" value="adapted the StarController class to incorporate the use of Command classes objects to support undo/redo functionality." />
+    <MESSAGE value="Completed Part 3" />
+    <option name="LAST_COMMIT_MESSAGE" value="Completed Part 3" />
   </component>
 </project>

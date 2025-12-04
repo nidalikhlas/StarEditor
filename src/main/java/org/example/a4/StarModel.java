@@ -3,6 +3,10 @@ package org.example.a4;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * The Model.
+ * Stores the list of all objects (Stars and StarGroups).
+ */
 public class StarModel {
     private ArrayList<Groupable> items;
     private PSManager psManager;
@@ -26,10 +30,7 @@ public class StarModel {
         return items;
     }
 
-    // Legacy support if needed, but better to use getItems
-    public void addStar(Star s) { addItem(s); }
-    public void removeStar(Star s) { removeItem(s); }
-
+    // Helper to trigger view updates
     public void notifyChange() {
         psManager.notify(PSManager.MODEL_CHANGED);
     }

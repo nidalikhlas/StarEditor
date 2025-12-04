@@ -2,11 +2,15 @@ package org.example.a4;
 
 import javafx.scene.layout.StackPane;
 
+/**
+ * Root container for the application.
+ * Instantiates the MVC components and wires them together.
+ */
 public class MainUI extends StackPane {
 
     public MainUI() {
-        // Initialize MVC components
         PSManager psManager = new PSManager();
+
         StarModel model = new StarModel(psManager);
         InteractionModel iModel = new InteractionModel(psManager);
 

@@ -6,11 +6,15 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.Stack;
 
+/**
+ * Stores transient application state, such as the current selection
+ * and the Undo/Redo history.
+ */
 public class InteractionModel {
     private PSManager psManager;
     private Set<Groupable> selection;
 
-    // Undo/Redo Stacks
+    // Command Stacks for Undo/Redo
     private Stack<Command> undoStack;
     private Stack<Command> redoStack;
 
@@ -21,8 +25,12 @@ public class InteractionModel {
         this.redoStack = new Stack<>();
     }
 
-    // undo redo management
+    // Undo / Redo Logic
 
+    /**
+     * Executes a new command and pushes it onto the undo stack.
+     * Clears the redo stack because a new action invalidates future history.
+     */
     public void addCommand(Command c) {
         undoStack.push(c);
         redoStack.clear();
@@ -46,7 +54,7 @@ public class InteractionModel {
         }
     }
 
-    // managing selections.
+    // Selection Logic
 
     public void addToSelection(Groupable item) {
         if (item != null) {
