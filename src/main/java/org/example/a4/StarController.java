@@ -173,7 +173,95 @@ public class StarController {
                 iModel.clearSelection();
             }
         }
+
+        if (e.getCode() == KeyCode.G) {
+            if (iModel.getSelection().size() > 1) {
+                // FIX 1: Rotation Pivot - Calculate Geometric Center
+                List<Groupable> selected = new ArrayList<>(iModel.getSelection());
+
+                double minX = Double.MAX_VALUE, minY = Double.MAX_VALUE;
+                double maxX = -Double.MAX_VALUE, maxY = -Double.MAX_VALUE;
+
+                for (Groupable item : selected) {
+                    double[] b = item.getBounds(); // World/Parent Bounds
+                    if (b[0] < minX) minX = b[0];
+                    if (b[1] < minY) minY = b[1];
+                    if (b[2] > maxX) maxX = b[2];
+                    if (b[3] > maxY) maxY = b[3];
+                }
+
+                double centerX = (minX + maxX) / 2.0;
+                double centerY = (minY + maxY) / 2.0;
+
+                StarGroup group = new StarGroup();
+                group.setX(centerX);
+                group.setY(centerY);
+
+                for (Groupable item : selected) {
+                    model.removeItem(item);
+                    // Reparenting: Shift coordinates to be relative to Group Center
+                    item.setX(item.getX() - centerX);
+                    item.setY(item.getY() - centerY);
+                    group.addChild(item);
+                }
+
+                model.addItem(group);
+                iModel.setSelected(group);
+            }
+        }
+
+        if (e.getCode() == KeyCode.U) {
+            StarGroup targetGroup = null;
+            for (Groupable item : iModel.getSelection()) {
+                if (item instanceof StarGroup) {
+                    targetGroup = (StarGroup) item;
+                    break;
+                }
+            }
+
+            if (targetGroup != null) {
+                Affine groupT = new Affine();
+                groupT.appendTranslation(targetGroup.getX(), targetGroup.getY());
+                groupT.appendRotation(targetGroup.getRotation());
+                // FIX 2: Ungrouping with non-uniform scale
+                groupT.appendScale(targetGroup.getScaleX(), targetGroup.getScaleY());
+
+                for (Groupable child : targetGroup.getChildren()) {
+                    Point2D childPos = groupT.transform(child.getX(), child.getY());
+                    child.setX(childPos.getX());
+                    child.setY(childPos.getY());
+                    child.rotate(targetGroup.getRotation());
+                    // Multiply scales
+                    child.setScaleX(child.getScaleX() * targetGroup.getScaleX());
+                    child.setScaleY(child.getScaleY() * targetGroup.getScaleY());
+
+                    model.addItem(child);
+                    iModel.addToSelection(child);
+                }
+
+                model.removeItem(targetGroup);
+                iModel.removeFromSelection(targetGroup);
+            }
+        }
     }
+
+    // --- Helpers ---
+
+    private void performAnchoredResize(Groupable s, double mx, double my) {
+        // FIX 2: Freeform Resizing Logic
+        // 1. Get Transform without scale
+        Affine tPosRot = new Affine();
+        tPosRot.appendTranslation(s.getX(), s.getY());
+        tPosRot.appendRotation(s.getRotation());
+
+        // 2. Identify Local Bounds (unscaled)
+        double[] b;
+        if (s instanceof Star) {
+            double r = Star.INITIAL_RADIUS;
+            b = new double[]{-r, -r, r, r};
+        } else {
+            b = ((StarGroup)s).getLocalBounds();
+        }
 
     // Helper methods
 
