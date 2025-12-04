@@ -1,4 +1,5 @@
 package org.example.a4;
+import org.example.a4.Command.*;
 
 import javafx.geometry.Point2D;
 import javafx.scene.input.KeyCode;
@@ -23,6 +24,10 @@ public class StarController {
     private double startX, startY;
     private Groupable currentItem;
 
+    private double totalDx, totalDy;
+    private double totalRotation;
+    private double oldX, oldY, oldSX, oldSY;
+
     public StarController(StarModel model, InteractionModel iModel) {
         this.model = model;
         this.iModel = iModel;
@@ -36,6 +41,10 @@ public class StarController {
         startX = x;
         startY = y;
 
+        totalDx = 0;
+        totalDy = 0;
+        totalRotation = 0;
+
         if (e.getButton() == MouseButton.SECONDARY) {
             iModel.clearSelection();
             return;
@@ -45,6 +54,10 @@ public class StarController {
             if (checkResizeHandle(item, x, y)) {
                 state = State.DRAGGING_RESIZE;
                 currentItem = item;
+                oldX = item.getX();
+                oldY = item.getY();
+                oldSX = item.getScaleX();
+                oldSY = item.getScaleY();
                 return;
             }
             if (checkRotateHandle(item, x, y)) {
@@ -106,11 +119,8 @@ public class StarController {
                     double width = x - startX;
                     double height = y - startY;
                     if (width > 0 && height > 0) {
-                        // FIX 2: Create with non-uniform scale logic
                         double newScaleX = width / (Star.INITIAL_RADIUS * 2);
                         double newScaleY = height / (Star.INITIAL_RADIUS * 2);
-                        // Start small logic handled by setScale check internally?
-                        // Or just set directly.
                         currentItem.setScaleX(newScaleX);
                         currentItem.setScaleY(newScaleY);
                         currentItem.setX(startX + width/2);
@@ -121,6 +131,8 @@ public class StarController {
                 break;
 
             case DRAGGING_MOVE:
+                totalDx += dx;
+                totalDy += dy;
                 for (Groupable item : iModel.getSelection()) {
                     item.move(dx, dy);
                 }
@@ -129,8 +141,6 @@ public class StarController {
 
             case DRAGGING_RESIZE:
                 if (currentItem != null) {
-                    // FIX 2: Resize ONLY the item whose handle was grabbed
-                    // and allow freeform distortion
                     performAnchoredResize(currentItem, x, y);
                     model.notifyChange();
                 }
@@ -138,6 +148,7 @@ public class StarController {
 
             case DRAGGING_ROTATE:
                 double angleDelta = dx;
+                totalRotation += angleDelta;
                 for (Groupable item : iModel.getSelection()) {
                     item.rotate(angleDelta);
                 }
@@ -150,30 +161,65 @@ public class StarController {
     }
 
     public void handleReleased(MouseEvent e) {
+        switch (state) {
+            case DRAGGING_CREATE:
+                iModel.addCommand(new CreateCommand(model, currentItem));
+                break;
+
+            case DRAGGING_MOVE:
+                if (Math.abs(totalDx) > 0.1 || Math.abs(totalDy) > 0.1) {
+                    List<Groupable> movedItems = new ArrayList<>(iModel.getSelection());
+                    iModel.addCommand(new MoveCommand(movedItems, totalDx, totalDy));
+                }
+                break;
+
+            case DRAGGING_ROTATE:
+                if (Math.abs(totalRotation) > 0.1) {
+                    List<Groupable> rotatedItems = new ArrayList<>(iModel.getSelection());
+                    iModel.addCommand(new RotateCommand(rotatedItems, totalRotation));
+                }
+                break;
+
+            case DRAGGING_RESIZE:
+                if (currentItem != null) {
+                    iModel.addCommand(new ResizeCommand(currentItem,
+                            oldX, oldY, oldSX, oldSY,
+                            currentItem.getX(), currentItem.getY(), currentItem.getScaleX(), currentItem.getScaleY()));
+                }
+                break;
+        }
         state = State.READY;
     }
 
     public void handleKeyPressed(KeyEvent e) {
+        if (e.getCode() == KeyCode.Z) {
+            iModel.undo();
+            return;
+        }
+        if (e.getCode() == KeyCode.R) {
+            iModel.redo();
+            return;
+        }
+
         if (e.getCode() == KeyCode.DELETE || e.getCode() == KeyCode.BACK_SPACE) {
             List<Groupable> toDelete = new ArrayList<>(iModel.getSelection());
             if (!toDelete.isEmpty()) {
-                for (Groupable item : toDelete) {
-                    model.removeItem(item);
-                }
+                Command cmd = new DeleteCommand(model, toDelete);
+                cmd.doIt();
+                iModel.addCommand(cmd);
                 iModel.clearSelection();
             }
         }
 
         if (e.getCode() == KeyCode.G) {
             if (iModel.getSelection().size() > 1) {
-                // FIX 1: Rotation Pivot - Calculate Geometric Center
                 List<Groupable> selected = new ArrayList<>(iModel.getSelection());
 
                 double minX = Double.MAX_VALUE, minY = Double.MAX_VALUE;
                 double maxX = -Double.MAX_VALUE, maxY = -Double.MAX_VALUE;
 
                 for (Groupable item : selected) {
-                    double[] b = item.getBounds(); // World/Parent Bounds
+                    double[] b = item.getBounds();
                     if (b[0] < minX) minX = b[0];
                     if (b[1] < minY) minY = b[1];
                     if (b[2] > maxX) maxX = b[2];
@@ -187,15 +233,13 @@ public class StarController {
                 group.setX(centerX);
                 group.setY(centerY);
 
-                for (Groupable item : selected) {
-                    model.removeItem(item);
-                    // Reparenting: Shift coordinates to be relative to Group Center
-                    item.setX(item.getX() - centerX);
-                    item.setY(item.getY() - centerY);
-                    group.addChild(item);
-                }
+                // Construct GroupCommand with the calculated group and selected items
+                // The Command will handle the coordinate shifting and model swapping
+                Command cmd = new GroupCommand(model, group, selected);
+                cmd.doIt();
+                iModel.addCommand(cmd);
 
-                model.addItem(group);
+                // Select the new group
                 iModel.setSelected(group);
             }
         }
@@ -210,41 +254,28 @@ public class StarController {
             }
 
             if (targetGroup != null) {
-                Affine groupT = new Affine();
-                groupT.appendTranslation(targetGroup.getX(), targetGroup.getY());
-                groupT.appendRotation(targetGroup.getRotation());
-                // FIX 2: Ungrouping with non-uniform scale
-                groupT.appendScale(targetGroup.getScaleX(), targetGroup.getScaleY());
+                // Construct UngroupCommand
+                // The Command will handle the coordinate shifting and model swapping
+                UngroupCommand cmd = new UngroupCommand(model, targetGroup);
+                cmd.doIt();
+                iModel.addCommand(cmd);
 
+                // Optionally select the ungrouped children (logic outside command)
+                iModel.clearSelection();
                 for (Groupable child : targetGroup.getChildren()) {
-                    Point2D childPos = groupT.transform(child.getX(), child.getY());
-                    child.setX(childPos.getX());
-                    child.setY(childPos.getY());
-                    child.rotate(targetGroup.getRotation());
-                    // Multiply scales
-                    child.setScaleX(child.getScaleX() * targetGroup.getScaleX());
-                    child.setScaleY(child.getScaleY() * targetGroup.getScaleY());
-
-                    model.addItem(child);
                     iModel.addToSelection(child);
                 }
-
-                model.removeItem(targetGroup);
-                iModel.removeFromSelection(targetGroup);
             }
         }
     }
 
-    // --- Helpers ---
+    // Helpers
 
     private void performAnchoredResize(Groupable s, double mx, double my) {
-        // FIX 2: Freeform Resizing Logic
-        // 1. Get Transform without scale
         Affine tPosRot = new Affine();
         tPosRot.appendTranslation(s.getX(), s.getY());
         tPosRot.appendRotation(s.getRotation());
 
-        // 2. Identify Local Bounds (unscaled)
         double[] b;
         if (s instanceof Star) {
             double r = Star.INITIAL_RADIUS;
@@ -253,49 +284,35 @@ public class StarController {
             b = ((StarGroup)s).getLocalBounds();
         }
 
-        // 3. World Anchor (Top-Left)
         Point2D anchorWorld = tPosRot.transform(b[0] * s.getScaleX(), b[1] * s.getScaleY());
 
-        // 4. Calculate Drag Vector (Mouse - Anchor)
         double dx = mx - anchorWorld.getX();
         double dy = my - anchorWorld.getY();
 
-        // 5. Project Drag Vector onto Local Axes (rotated)
         double rads = Math.toRadians(s.getRotation());
         double cos = Math.cos(rads);
         double sin = Math.sin(rads);
 
-        // Local X axis unit vector in world space: (cos, sin)
-        // Local Y axis unit vector in world space: (-sin, cos)
-
         double newWidthProjected = dx * cos + dy * sin;
         double newHeightProjected = dx * (-sin) + dy * cos;
 
-        // 6. Base dimensions (unscaled)
         double baseW = b[2] - b[0];
         double baseH = b[3] - b[1];
         if (baseW < 1) baseW = 1;
         if (baseH < 1) baseH = 1;
 
-        // 7. Calculate New Scales
         double newScaleX = newWidthProjected / baseW;
         double newScaleY = newHeightProjected / baseH;
 
-        // Constraint: Min Size
         if (newScaleX < 0.1) newScaleX = 0.1;
         if (newScaleY < 0.1) newScaleY = 0.1;
 
         s.setScaleX(newScaleX);
         s.setScaleY(newScaleY);
 
-        // 8. Update Center Position to keep Anchor fixed
-        // New Center = AnchorWorld - Rotate(LocalAnchor * NewScale)
-        // LocalAnchor is (b[0], b[1])
-
         double localAnchorScaledX = b[0] * newScaleX;
         double localAnchorScaledY = b[1] * newScaleY;
 
-        // Rotate back to world space relative to center
         double rotX = localAnchorScaledX * cos - localAnchorScaledY * sin;
         double rotY = localAnchorScaledX * sin + localAnchorScaledY * cos;
 
@@ -317,7 +334,6 @@ public class StarController {
             b = ((StarGroup)s).getLocalBounds();
         }
 
-        // Handle is at MaxX, MaxY
         Point2D p = t.transform(b[2], b[3]);
         return new Point2D(mx, my).distance(p) <= 10;
     }
@@ -337,7 +353,6 @@ public class StarController {
         }
 
         double midX = (b[0] + b[2]) / 2.0;
-        // Use ScaleY for offset
         Point2D p = t.transform(midX, b[1] - 20/s.getScaleY());
         return new Point2D(mx, my).distance(p) <= 10;
     }
