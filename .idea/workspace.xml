@@ -4,12 +4,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="afd429b8-8520-4be8-b0bf-3cd4c90df3be" name="Changes" comment="Added functionality for free-form scaling">
+    <list default="true" id="afd429b8-8520-4be8-b0bf-3cd4c90df3be" name="Changes" comment="Created a new interface, Command.java">
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/a4/CreateCommand.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/a4/DeleteCommand.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/a4/MoveCommand.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/a4/RotateCommand.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/a4/Groupable.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/a4/Groupable.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/a4/StarController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/a4/StarController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/a4/StarGroup.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/a4/StarGroup.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/a4/StarView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/a4/StarView.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -71,7 +71,7 @@
       <module name="A4" />
       <extension name="coverage">
         <pattern>
-          <option name="PATTERN" value="org.example.a4.*" />
+          <option name="PATTERN" value="org.example.a4.Command.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
@@ -101,7 +101,7 @@
       <option name="presentableId" value="Default" />
       <updated>1764102008471</updated>
       <workItem from="1764102010492" duration="14803000" />
-      <workItem from="1764796146336" duration="6985000" />
+      <workItem from="1764796146336" duration="8897000" />
     </task>
     <task id="LOCAL-00001" summary="Init">
       <option name="closed" value="true" />
@@ -295,15 +295,53 @@
       <option name="project" value="LOCAL" />
       <updated>1764808747131</updated>
     </task>
-    <option name="localTasksCounter" value="25" />
+    <task id="LOCAL-00025" summary="Updated selection such that rotaiton from the centre of the group, while maintaining free-form resizing.">
+      <option name="closed" value="true" />
+      <created>1764808944415</created>
+      <option name="number" value="00025" />
+      <option name="presentableId" value="LOCAL-00025" />
+      <option name="project" value="LOCAL" />
+      <updated>1764808944415</updated>
+    </task>
+    <task id="LOCAL-00026" summary="getter setters updated">
+      <option name="closed" value="true" />
+      <created>1764808974423</created>
+      <option name="number" value="00026" />
+      <option name="presentableId" value="LOCAL-00026" />
+      <option name="project" value="LOCAL" />
+      <updated>1764808974423</updated>
+    </task>
+    <task id="LOCAL-00027" summary="handle's dashed lines corrected.">
+      <option name="closed" value="true" />
+      <created>1764808987958</created>
+      <option name="number" value="00027" />
+      <option name="presentableId" value="LOCAL-00027" />
+      <option name="project" value="LOCAL" />
+      <updated>1764808987958</updated>
+    </task>
+    <task id="LOCAL-00028" summary="Completed Part 2">
+      <option name="closed" value="true" />
+      <created>1764809007188</created>
+      <option name="number" value="00028" />
+      <option name="presentableId" value="LOCAL-00028" />
+      <option name="project" value="LOCAL" />
+      <updated>1764809007188</updated>
+    </task>
+    <task id="LOCAL-00029" summary="Created a new interface, Command.java">
+      <option name="closed" value="true" />
+      <created>1764811557109</created>
+      <option name="number" value="00029" />
+      <option name="presentableId" value="LOCAL-00029" />
+      <option name="project" value="LOCAL" />
+      <updated>1764811557109</updated>
+    </task>
+    <option name="localTasksCounter" value="30" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Init" />
-    <MESSAGE value="Checked out to new a4_sol branch." />
     <MESSAGE value="Deleted default files" />
     <MESSAGE value="Added relevant files." />
     <MESSAGE value="Implemented the publish-subscribe class." />
@@ -324,6 +362,11 @@
     <MESSAGE value="Added Group (G) and Ungroup (U) keyboard commands" />
     <MESSAGE value="Implemented Group bounding box rendering using free-form resizing." />
     <MESSAGE value="Implemented hit-testing to detect clicks on groups via their children." />
-    <option name="LAST_COMMIT_MESSAGE" value="Implemented hit-testing to detect clicks on groups via their children." />
+    <MESSAGE value="Updated selection such that rotaiton from the centre of the group, while maintaining free-form resizing." />
+    <MESSAGE value="getter setters updated" />
+    <MESSAGE value="handle's dashed lines corrected." />
+    <MESSAGE value="Completed Part 2" />
+    <MESSAGE value="Created a new interface, Command.java" />
+    <option name="LAST_COMMIT_MESSAGE" value="Created a new interface, Command.java" />
   </component>
 </project>

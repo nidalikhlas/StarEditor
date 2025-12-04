@@ -5,4 +5,6 @@ module org.example.a4 {
 
     opens org.example.a4 to javafx.fxml;
     exports org.example.a4;
+    exports org.example.a4.Command;
+    opens org.example.a4.Command to javafx.fxml;
 }
