@@ -4,7 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="afd429b8-8520-4be8-b0bf-3cd4c90df3be" name="Changes" comment="Implemented DeleteCommand.java class." />
+    <list default="true" id="afd429b8-8520-4be8-b0bf-3cd4c90df3be" name="Changes" comment="Implemented MoveCommand.java class.">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -95,7 +97,7 @@
       <option name="presentableId" value="Default" />
       <updated>1764102008471</updated>
       <workItem from="1764102010492" duration="14803000" />
-      <workItem from="1764796146336" duration="10427000" />
+      <workItem from="1764796146336" duration="11469000" />
     </task>
     <task id="LOCAL-00001" summary="Init">
       <option name="closed" value="true" />
@@ -361,14 +363,21 @@
       <option name="project" value="LOCAL" />
       <updated>1764812946396</updated>
     </task>
-    <option name="localTasksCounter" value="34" />
+    <task id="LOCAL-00034" summary="Implemented MoveCommand.java class.">
+      <option name="closed" value="true" />
+      <created>1764813365146</created>
+      <option name="number" value="00034" />
+      <option name="presentableId" value="LOCAL-00034" />
+      <option name="project" value="LOCAL" />
+      <updated>1764813365146</updated>
+    </task>
+    <option name="localTasksCounter" value="35" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Main class implemented" />
     <MESSAGE value="Made subscribers attribute final." />
     <MESSAGE value="Finalized star.java" />
     <MESSAGE value="Implemented the Star controller class." />
@@ -393,6 +402,7 @@
     <MESSAGE value="Implemented the command interface constructor." />
     <MESSAGE value="Implemented CreateCommand class." />
     <MESSAGE value="Implemented DeleteCommand.java class." />
-    <option name="LAST_COMMIT_MESSAGE" value="Implemented DeleteCommand.java class." />
+    <MESSAGE value="Implemented MoveCommand.java class." />
+    <option name="LAST_COMMIT_MESSAGE" value="Implemented MoveCommand.java class." />
   </component>
 </project>
