@@ -40,56 +40,72 @@ public class StarView extends Canvas {
         gc.setFill(Color.WHITE);
         gc.fillRect(0, 0, getWidth(), getHeight());
 
-        for (Star star : model.getStars()) {
-            boolean selected = iModel.isSelected(star);
-            star.draw(gc, selected);
+        for (Groupable item : model.getItems()) {
+            boolean selected = iModel.isSelected(item);
+            item.draw(gc, selected);
 
             if (selected) {
-                drawHandles(gc, star);
+                drawHandles(gc, item);
             }
         }
     }
 
-    private void drawHandles(GraphicsContext gc, Star star) {
-        double r = star.getCanonicalRadius();
-
+    private void drawHandles(GraphicsContext gc, Groupable item) {
         Affine t = new Affine();
-        t.appendTranslation(star.getX(), star.getY());
-        t.appendRotation(star.getRotation());
-        t.appendScale(star.getScale(), star.getScale());
+        t.appendTranslation(item.getX(), item.getY());
+        t.appendRotation(item.getRotation());
+        t.appendScale(item.getScaleX(), item.getScaleY());
 
-        Point2D pBottom = t.transform(0, r);  // Point on oval (bottom)
-        Point2D pRight  = t.transform(r, 0);  // Point on oval (right)
-        Point2D pHandle = t.transform(r, r);  // The Handle center
+        double[] b;
+        if (item instanceof Star) {
+            double r = Star.INITIAL_RADIUS;
+            b = new double[]{-r, -r, r, r};
+        } else {
+            b = ((StarGroup)item).getLocalBounds();
+        }
 
+        double minX = b[0];
+        double minY = b[1];
+        double maxX = b[2];
+        double maxY = b[3];
+
+        // FIX: Restore "Tangential Lines" connecting handle to shape
+        // For a Star, the oval touches at (0, r) and (r, 0)
+        // For a Group, this connects the handle to the edge midpoints
+        double midX = (minX + maxX) / 2.0;
+        double midY = (minY + maxY) / 2.0;
+
+        Point2D pBottomCenter = t.transform(midX, maxY); // Bottom-Center of bounds
+        Point2D pRightCenter  = t.transform(maxX, midY); // Right-Center of bounds
+        Point2D pCorner       = t.transform(maxX, maxY); // The Handle position
+
+        // Visuals for the connector lines
         gc.save();
         gc.setStroke(Color.RED);
-        gc.setLineDashes(5);
         gc.setLineWidth(2);
+        gc.setLineDashes(5);
 
         gc.beginPath();
-        gc.moveTo(pBottom.getX(), pBottom.getY());
-        gc.lineTo(pHandle.getX(), pHandle.getY());
-        gc.lineTo(pRight.getX(), pRight.getY());
+        gc.moveTo(pBottomCenter.getX(), pBottomCenter.getY());
+        gc.lineTo(pCorner.getX(), pCorner.getY());
+        gc.lineTo(pRightCenter.getX(), pRightCenter.getY());
         gc.stroke();
+
+        // Rotate Handle Connector
+        Point2D rotatePos = t.transform(midX, minY - 20/item.getScaleY());
+        Point2D topEdge   = t.transform(midX, minY);
+
+        gc.strokeLine(topEdge.getX(), topEdge.getY(), rotatePos.getX(), rotatePos.getY());
+
         gc.restore();
 
-        Point2D rotatePos = t.transform(0, -r - 20/star.getScale());
-        Point2D topOfStar = t.transform(0, -r);
-
-        gc.save();
-        gc.setStroke(Color.RED);
-        gc.setLineWidth(2);
-        gc.setLineDashes(5);
-        gc.strokeLine(topOfStar.getX(), topOfStar.getY(), rotatePos.getX(), rotatePos.getY());
-        gc.restore();
-
-
-        // Resize Handle (Bottom Right)
+        // Draw Handle Circles (Overlay)
         gc.setFill(Color.CHOCOLATE);
-        gc.fillOval(pHandle.getX() - 5, pHandle.getY() - 5, 10, 10);
 
-        // Rotate Handle Circle (Top)
+        // Resize Handle
+        gc.fillOval(pCorner.getX() - 5, pCorner.getY() - 5, 10, 10);
+
+        // Rotate Handle
         gc.fillOval(rotatePos.getX() - 5, rotatePos.getY() - 5, 10, 10);
     }
 }
