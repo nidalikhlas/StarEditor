@@ -51,6 +51,11 @@ public class StarController {
         totalDy = 0;
         totalRotation = 0;
 
+        // Right-click deselects
+        if (e.getButton() == MouseButton.SECONDARY) {
+            iModel.clearSelection();
+            return;
+        }
 
         for (Groupable item : iModel.getSelection()) {
             if (checkResizeHandle(item, x, y)) {
