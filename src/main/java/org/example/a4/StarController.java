@@ -45,6 +45,7 @@ public class StarController {
         totalDy = 0;
         totalRotation = 0;
 
+
         if (e.getButton() == MouseButton.SECONDARY) {
             iModel.clearSelection();
             return;
