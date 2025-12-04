@@ -55,23 +55,44 @@ public class StarController {
             }
         }
 
-        ArrayList<Star> stars = (ArrayList<Star>) model.getStars();
-        for (int i = stars.size() - 1; i >= 0; i--) {
-            Star s = stars.get(i);
-            if (s.contains(x, y)) {
-                iModel.setSelected(s);
-                state = State.DRAGGING_MOVE;
-                currentStar = s;
-                return;
+        ArrayList<Groupable> items = (ArrayList<Groupable>) model.getItems();
+        Groupable hitItem = null;
+        for (int i = items.size() - 1; i >= 0; i--) {
+            if (items.get(i).contains(x, y)) {
+                hitItem = items.get(i);
+                break;
             }
         }
 
-        // Create new star
-        iModel.clearSelection();
-        state = State.DRAGGING_CREATE;
-        currentStar = new Star(x, y, 0.1); // Start small
-        model.addStar(currentStar);
-        iModel.setSelected(currentStar);
+        if (hitItem != null) {
+            if (e.isControlDown()) {
+                if (iModel.isSelected(hitItem)) {
+                    iModel.removeFromSelection(hitItem);
+                } else {
+                    iModel.addToSelection(hitItem);
+                }
+            } else {
+                if (!iModel.isSelected(hitItem)) {
+                    iModel.setSelected(hitItem);
+                }
+            }
+            state = State.DRAGGING_MOVE;
+            currentItem = hitItem;
+        } else {
+            if (!e.isControlDown()) {
+                iModel.clearSelection();
+            }
+
+            state = State.DRAGGING_CREATE;
+            Star newStar = new Star(x, y, 0.1);
+            model.addItem(newStar);
+            if (e.isControlDown()) {
+                iModel.addToSelection(newStar);
+            } else {
+                iModel.setSelected(newStar);
+            }
+            currentItem = newStar;
+        }
     }
 
     public void handleDragged(MouseEvent e) {
