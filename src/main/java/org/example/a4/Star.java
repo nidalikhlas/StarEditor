@@ -9,9 +9,11 @@ import javafx.scene.transform.Affine;
 import javafx.scene.transform.NonInvertibleTransformException;
 import javafx.geometry.Point2D;
 
-public class Star {
+public class Star implements Groupable {
     private double x, y; // Center position
-    private double scale;
+    // FIX 2: Freeform Resizing (Split Scale)
+    private double scaleX;
+    private double scaleY;
     private double rotation;
 
     private static WritableImage starBitmap;
@@ -24,11 +26,9 @@ public class Star {
         Canvas offscreen = new Canvas(BITMAP_SIZE, BITMAP_SIZE);
         GraphicsContext gc = offscreen.getGraphicsContext2D();
 
-        // BG is black.
         gc.setFill(Color.BLACK);
         gc.fillRect(0,0, BITMAP_SIZE, BITMAP_SIZE);
 
-        // Star is white.
         gc.translate(BITMAP_CENTER, BITMAP_CENTER);
         gc.setFill(Color.WHITE);
 
@@ -55,22 +55,28 @@ public class Star {
     public Star(double x, double y, double scale) {
         this.x = x;
         this.y = y;
-        this.scale = scale;
+        // FIX 2: Initialize both scales
+        this.scaleX = scale;
+        this.scaleY = scale;
         this.rotation = 0;
     }
 
+    @Override
     public void draw(GraphicsContext gc, boolean selected) {
         gc.save();
 
-        // transformations
         gc.translate(x, y);
         gc.rotate(rotation);
-        gc.scale(scale, scale);
+        // FIX 2: Use independent scales
+        gc.scale(scaleX, scaleY);
 
-        // drawing oval
+        // Selection Feedback (Dashed Oval)
         gc.setStroke(selected ? Color.RED : Color.GREY);
-        gc.setLineWidth(2 / scale);
-        gc.setLineDashes(5 / scale);
+        // Adjust line width to counteract scaling distortion roughly?
+        // Using average scale is a decent approximation for visibility
+        double avgScale = (scaleX + scaleY) / 2.0;
+        gc.setLineWidth(2 / avgScale);
+        gc.setLineDashes(5 / avgScale);
 
         gc.strokeOval(-INITIAL_RADIUS, -INITIAL_RADIUS, INITIAL_RADIUS * 2, INITIAL_RADIUS * 2);
 
@@ -99,13 +105,14 @@ public class Star {
         gc.restore();
     }
 
+    @Override
     public boolean contains(double worldX, double worldY) {
         try {
-            // Create the transform representing the Star's current state
             Affine t = new Affine();
             t.appendTranslation(x, y);
             t.appendRotation(rotation);
-            t.appendScale(scale, scale);
+            // FIX 2: Transform with independent scales
+            t.appendScale(scaleX, scaleY);
 
             Point2D localPoint = t.inverseTransform(worldX, worldY);
 
@@ -122,19 +129,41 @@ public class Star {
         return false;
     }
 
-    // Getters and Setters
-    public double getX() { return x; }
-    public void setX(double x) { this.x = x; }
-
-    public double getY() { return y; }
-    public void setY(double y) { this.y = y; }
-
-    public double getScale() { return scale; }
-    public void setScale(double scale) {
-        this.scale = Math.max(0.1, scale);
+    @Override
+    public void move(double dx, double dy) {
+        this.x += dx;
+        this.y += dy;
     }
 
-    public double getRotation() { return rotation; }
+    @Override
+    public void rotate(double dAngle) {
+        this.rotation += dAngle;
+    }
+
+    @Override
+    public double[] getBounds() {
+        // FIX 2: Bounds logic with independent scales
+        double rX = INITIAL_RADIUS * scaleX;
+        double rY = INITIAL_RADIUS * scaleY;
+        // Bounds relative to parent(0,0) assuming Star is Top-Level or relative to Group Center
+        return new double[]{ x - rX, y - rY, x + rX, y + rY };
+    }
+
+    // Getters and Setters
+    @Override public double getX() { return x; }
+    @Override public void setX(double x) { this.x = x; }
+
+    @Override public double getY() { return y; }
+    @Override public void setY(double y) { this.y = y; }
+
+    // FIX 2: New Accessors
+    @Override public double getScaleX() { return scaleX; }
+    @Override public void setScaleX(double scaleX) { this.scaleX = Math.max(0.1, scaleX); }
+
+    @Override public double getScaleY() { return scaleY; }
+    @Override public void setScaleY(double scaleY) { this.scaleY = Math.max(0.1, scaleY); }
+
+    @Override public double getRotation() { return rotation; }
     public void setRotation(double rotation) { this.rotation = rotation; }
 
     public double getCanonicalRadius() { return INITIAL_RADIUS; }
