@@ -6,7 +6,7 @@ public interface Groupable {
     void draw(GraphicsContext gc, boolean selected);
     boolean contains(double x, double y);
 
-    // transformations
+    // Transformations
     void move(double dx, double dy);
     void rotate(double dAngle);
 
@@ -22,7 +22,7 @@ public interface Groupable {
     void setX(double x);
     void setY(double y);
 
-    // bounding box (unrotated/local) logic for Grouping and Handles
-    // returns {minX, minY, maxX, maxY} in local coordinates (or relative to parent)
+    // Bounding Box (unrotated/local) logic for Grouping and Handles
+    // Returns {minX, minY, maxX, maxY} in local coordinates (or relative to parent)
     double[] getBounds();
 }
