@@ -4,12 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="afd429b8-8520-4be8-b0bf-3cd4c90df3be" name="Changes" comment="Created a new interface, Command.java">
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/a4/CreateCommand.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/a4/DeleteCommand.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/a4/MoveCommand.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/a4/RotateCommand.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    <list default="true" id="afd429b8-8520-4be8-b0bf-3cd4c90df3be" name="Changes" comment="Initiated classes for create, delete, resize, move, rotate, group, and ungroup commands">
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/a4/Command/CreateCommand.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/a4/Command/CreateCommand.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -101,7 +97,7 @@
       <option name="presentableId" value="Default" />
       <updated>1764102008471</updated>
       <workItem from="1764102010492" duration="14803000" />
-      <workItem from="1764796146336" duration="8897000" />
+      <workItem from="1764796146336" duration="9697000" />
     </task>
     <task id="LOCAL-00001" summary="Init">
       <option name="closed" value="true" />
@@ -335,15 +331,29 @@
       <option name="project" value="LOCAL" />
       <updated>1764811557109</updated>
     </task>
-    <option name="localTasksCounter" value="30" />
+    <task id="LOCAL-00030" summary="Initiated classes for create, delete, resize, move, rotate, group, and ungroup commands">
+      <option name="closed" value="true" />
+      <created>1764811821839</created>
+      <option name="number" value="00030" />
+      <option name="presentableId" value="LOCAL-00030" />
+      <option name="project" value="LOCAL" />
+      <updated>1764811821839</updated>
+    </task>
+    <task id="LOCAL-00031" summary="Implemented the command interface constructor.">
+      <option name="closed" value="true" />
+      <created>1764811910030</created>
+      <option name="number" value="00031" />
+      <option name="presentableId" value="LOCAL-00031" />
+      <option name="project" value="LOCAL" />
+      <updated>1764811910030</updated>
+    </task>
+    <option name="localTasksCounter" value="32" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Deleted default files" />
-    <MESSAGE value="Added relevant files." />
     <MESSAGE value="Implemented the publish-subscribe class." />
     <MESSAGE value="Implemented the InteractionModel.java" />
     <MESSAGE value="Main class implemented" />
@@ -367,6 +377,8 @@
     <MESSAGE value="handle's dashed lines corrected." />
     <MESSAGE value="Completed Part 2" />
     <MESSAGE value="Created a new interface, Command.java" />
-    <option name="LAST_COMMIT_MESSAGE" value="Created a new interface, Command.java" />
+    <MESSAGE value="Initiated classes for create, delete, resize, move, rotate, group, and ungroup commands" />
+    <MESSAGE value="Implemented the command interface constructor." />
+    <option name="LAST_COMMIT_MESSAGE" value="Implemented the command interface constructor." />
   </component>
 </project>
