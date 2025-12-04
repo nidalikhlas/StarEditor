@@ -4,8 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="afd429b8-8520-4be8-b0bf-3cd4c90df3be" name="Changes" comment="Implemented the ResizeCommand.java.">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    <list default="true" id="afd429b8-8520-4be8-b0bf-3cd4c90df3be" name="Changes" comment="Implemented the GroupCommand.java.">
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/a4/Command/UngroupCommand.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/a4/Command/UngroupCommand.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -97,7 +97,7 @@
       <option name="presentableId" value="Default" />
       <updated>1764102008471</updated>
       <workItem from="1764102010492" duration="14803000" />
-      <workItem from="1764796146336" duration="12535000" />
+      <workItem from="1764796146336" duration="12717000" />
     </task>
     <task id="LOCAL-00001" summary="Init">
       <option name="closed" value="true" />
@@ -387,14 +387,21 @@
       <option name="project" value="LOCAL" />
       <updated>1764815113156</updated>
     </task>
-    <option name="localTasksCounter" value="37" />
+    <task id="LOCAL-00037" summary="Implemented the GroupCommand.java.">
+      <option name="closed" value="true" />
+      <created>1764881609890</created>
+      <option name="number" value="00037" />
+      <option name="presentableId" value="LOCAL-00037" />
+      <option name="project" value="LOCAL" />
+      <updated>1764881609890</updated>
+    </task>
+    <option name="localTasksCounter" value="38" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Implemented the Star controller class." />
     <MESSAGE value="Implemented the main editor class." />
     <MESSAGE value="Created a StarModel class." />
     <MESSAGE value="Completed Part 1" />
@@ -419,6 +426,7 @@
     <MESSAGE value="Implemented MoveCommand.java class." />
     <MESSAGE value="Implemented RotateCommand.java class." />
     <MESSAGE value="Implemented the ResizeCommand.java." />
-    <option name="LAST_COMMIT_MESSAGE" value="Implemented the ResizeCommand.java." />
+    <MESSAGE value="Implemented the GroupCommand.java." />
+    <option name="LAST_COMMIT_MESSAGE" value="Implemented the GroupCommand.java." />
   </component>
 </project>
