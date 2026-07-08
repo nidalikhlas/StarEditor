@@ -4,15 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="afd429b8-8520-4be8-b0bf-3cd4c90df3be" name="Changes" comment="Completed Part 3">
+    <list default="true" id="afd429b8-8520-4be8-b0bf-3cd4c90df3be" name="Changes" comment="A4 HAND-IN">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/a4/Groupable.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/a4/Groupable.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/a4/InteractionModel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/a4/InteractionModel.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/a4/Star.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/a4/Star.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/a4/StarController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/a4/StarController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/a4/StarGroup.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/a4/StarGroup.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/a4/StarModel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/a4/StarModel.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/a4/StarView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/a4/StarView.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -58,6 +51,7 @@
     "git-widget-placeholder": "a4__sol",
     "junie.onboarding.icon.badge.shown": "true",
     "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/Users/nidal/OneDrive - University of Saskatchewan/USask/USask Fall 2025 - Sem 7/CMPT 381/381 IntelliJ Projects/A4",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -104,7 +98,10 @@
       <option name="presentableId" value="Default" />
       <updated>1764102008471</updated>
       <workItem from="1764102010492" duration="14803000" />
-      <workItem from="1764796146336" duration="15932000" />
+      <workItem from="1764796146336" duration="16327000" />
+      <workItem from="1765997646898" duration="60000" />
+      <workItem from="1765998804898" duration="8000" />
+      <workItem from="1783549151213" duration="324000" />
     </task>
     <task id="LOCAL-00001" summary="Init">
       <option name="closed" value="true" />
@@ -434,15 +431,29 @@
       <option name="project" value="LOCAL" />
       <updated>1764883864086</updated>
     </task>
-    <option name="localTasksCounter" value="42" />
+    <task id="LOCAL-00042" summary="Cleaned code and added relevant comments.">
+      <option name="closed" value="true" />
+      <created>1764885045104</created>
+      <option name="number" value="00042" />
+      <option name="presentableId" value="LOCAL-00042" />
+      <option name="project" value="LOCAL" />
+      <updated>1764885045104</updated>
+    </task>
+    <task id="LOCAL-00043" summary="A4 HAND-IN">
+      <option name="closed" value="true" />
+      <created>1764885138461</created>
+      <option name="number" value="00043" />
+      <option name="presentableId" value="LOCAL-00043" />
+      <option name="project" value="LOCAL" />
+      <updated>1764885138461</updated>
+    </task>
+    <option name="localTasksCounter" value="44" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Added methods to add and remove from selection." />
-    <MESSAGE value="Updated to store groupable items" />
     <MESSAGE value="Implemented the Groupable interface." />
     <MESSAGE value="Splitting scale into ScaleX and ScaleY for free-form scaling" />
     <MESSAGE value="Added functionality for free-form scaling" />
@@ -466,6 +477,8 @@
     <MESSAGE value="Added the undo/redo/addCommand methods to implement undo/redo functionality" />
     <MESSAGE value="adapted the StarController class to incorporate the use of Command classes objects to support undo/redo functionality." />
     <MESSAGE value="Completed Part 3" />
-    <option name="LAST_COMMIT_MESSAGE" value="Completed Part 3" />
+    <MESSAGE value="Cleaned code and added relevant comments." />
+    <MESSAGE value="A4 HAND-IN" />
+    <option name="LAST_COMMIT_MESSAGE" value="A4 HAND-IN" />
   </component>
 </project>
